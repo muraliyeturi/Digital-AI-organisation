@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports: ["4000:4000"]
+    env_file: .env
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:4000}
+    volumes:
+      - data:/app/server/data
+    restart: unless-stopped
+volumes:
+  data:
